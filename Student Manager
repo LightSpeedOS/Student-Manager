@@ -1,0 +1,235 @@
+#include <iostream>
+#include <vector>
+#include <thread>
+#include <chrono>
+
+using namespace std;
+
+class Student
+{
+private:
+    string name;
+    int age;
+
+public:
+    Student()
+    {
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Age: ";
+        cin >> age;
+        system("CLS");
+    }
+
+    void Display()
+    {
+        cout << "Name: " << name;
+        cout << " | Age: " << age << endl;
+    }
+
+    void ChangeInfo()
+    {
+        cout << "Enter New Name" << endl;
+        cout << "[!] -> ";
+        cin >> name;
+
+        cout << "Enter New Age" << endl;
+        cout << "[!] -> ";
+        cin >> age;
+    }
+
+    void NewDetails()
+    {
+        cout << "New Name: " << name << " | New Age: " << age << endl;
+    }
+};
+
+void Pause()
+{
+    this_thread::sleep_for(chrono::seconds(2));
+}
+
+void ClearConsole()
+{
+    system("CLS");
+}
+
+int main()
+{
+    vector <Student> students;
+    int option;
+
+    while (true)
+    {
+        cout << "[1] -> Add Student" << endl;
+        cout << "[2] -> List All Students" << endl;
+        cout << "[3] -> Remove / Edit Students" << endl;
+        cout << "[4] -> Student Count" << endl;
+        cout << "[5] -> Exit" << endl;
+        cout << "[!] -> ";
+        cin >> option;
+
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "[!] Invalid Option" << endl;
+            Pause();
+            ClearConsole();
+            continue;
+        }
+
+        switch (option)
+        {
+        case 1:
+            ClearConsole();
+            students.push_back(Student());
+            break;
+
+        case 2:
+            if (students.size() == 0)
+            {
+                cout << "[!] Invalid, Zero Students" << endl;
+                Pause();
+                ClearConsole();
+                continue;
+            }
+
+            ClearConsole();
+
+            for (int i = 0; i < students.size(); i++)
+            {
+                students[i].Display();
+            }
+
+            Pause();
+            cout << "Press Any Key To Return" << endl;
+            cin.ignore();
+            getchar();
+            break;
+
+        case 3:
+            ClearConsole();
+
+            if (students.size() == 0)
+            {
+                cout << "[!] Invalid, Zero Students" << endl;
+                Pause();
+                ClearConsole();
+                continue;
+            }
+
+            cout << "[1] -> Edit" << endl;
+            cout << "[2] -> Remove" << endl;
+            cout << "[!] -> ";
+            cin >> option;
+
+            if (option > 2)
+            {
+                cout << "[!] Invalid Option" << endl;
+                Pause();
+                ClearConsole();
+                continue;
+            }
+
+            if (option == 1)
+            {
+                int select;
+
+                for (int i = 0; i < students.size(); i++)
+                {
+                    cout << i << " -> ";
+                    students[i].Display();
+                }
+
+                cout << "Select an Index To Edit" << endl;
+                cout << "Option: ";
+                cin >> select;
+
+                if (select >= students.size() || select < 0)
+                {
+                    cout << "[!] Invalid Option" << endl;
+                    Pause();
+                    ClearConsole();
+                    break;
+                }
+
+                students[select].ChangeInfo();
+                students[select].NewDetails();
+                Pause();
+                ClearConsole();
+            }
+
+            if (option == 2)
+            {
+                int select;
+
+                for (int i = 0; i < students.size(); i++)
+                {
+                    cout << i << " -> ";
+                    students[i].Display();
+                }
+
+                cout << "Select an Index To Remove" << endl;
+                cout << "Option: ";
+                cin >> select;
+
+                if (select >= students.size() || select < 0)
+                {
+                    cout << "[!] Invalid Option" << endl;
+                    Pause();
+                    ClearConsole();
+                    break;
+                }
+
+                cout << "Student Removed : ";
+                students[select].Display();
+
+                students.erase(students.begin() + select);
+                Pause();
+                ClearConsole();
+            }
+
+            break;
+
+        case 4:
+            ClearConsole();
+
+            if (students.size() == 0)
+            {
+                cout << "[!] Currently 0 Students" << endl;
+                Pause();
+                ClearConsole();
+                continue;
+            }
+
+            cout << "Total Students: " << students.size() << endl;
+            Pause();
+
+            cout << "Press Any Key To Return" << endl;
+            cin.ignore();
+            getchar();
+            ClearConsole();
+            break;
+
+        case 5:
+            ClearConsole();
+            cout << "Shutting Down";
+            Pause();
+            cout << ".";
+            Pause();
+            cout << ".";
+            Pause();
+            cout << ".";
+            return 0;
+            break;
+
+        default:
+            ClearConsole();
+            cout << "[!] Invalid Option" << endl;
+            Pause();
+            break;
+        }
+    }
+}
